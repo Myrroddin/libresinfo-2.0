@@ -79,9 +79,8 @@ end
 
 -- Handle the ResCast_Started callback (the first explicit parameter is the callback name):
 function MyAddon:ResCast_Started(callbackName, casterGUID, targetGUID, casterInfo, targetInfo)
-    local casterName = UnitNameFromGUID(casterGUID)
-    local targetName = targetGUID == "UNKNOWN" and UNKNOWN or UnitNameFromGUID(targetGUID) -- UNKNOWN is a Blizzard global string which is automatically translated to "Unknown"
-    self:Print(casterName .. " is resurrecting " .. targetName)
+    local target = targetGUID == "UNKNOWN" and UNKNOWN or targetGUID -- UNKNOWN is a Blizzard global string which is automatically translated to "Unknown"
+    self:Print(casterGUID .. " is resurrecting " .. target)
 end
 ```
 
@@ -101,9 +100,9 @@ Returns all active resurrection casters for a target.
 
 Arguments
 
-| Name | Type     | Description                            |
-|------|----------|----------------------------------------|
-| unit | `string` | unitID, GUID, unit name, or name-realm |
+| Name | Type     | Description                                      |
+|------|----------|--------------------------------------------------|
+| unit | `string` | unitID, GUID, short unit name, or full unit name |
 
 Returns
 
@@ -134,9 +133,9 @@ Returns the full active `ResCastInfo` table for a caster.
 
 Arguments
 
-| Name | Type     | Description                            |
-|------|----------|----------------------------------------|
-| unit | `string` | unitID, GUID, unit name, or name-realm |
+| Name | Type     | Description                                      |
+|------|----------|--------------------------------------------------|
+| unit | `string` | unitID, GUID, short unit name, or full unit name |
 
 Returns
 
@@ -158,9 +157,9 @@ Returns the compact cast status for a caster.
 
 Arguments
 
-| Name | Type     | Description                            |
-|------|----------|----------------------------------------|
-| unit | `string` | unitID, GUID, unit name, or name-realm |
+| Name | Type     | Description                                      |
+|------|----------|--------------------------------------------------|
+| unit | `string` | unitID, GUID, short unit name, or full unit name |
 
 Returns
 
@@ -184,9 +183,9 @@ Returns the active resurrection target table for a target.
 
 Arguments
 
-| Name | Type     | Description                            |
-|------|----------|----------------------------------------|
-| unit | `string` | unitID, GUID, unit name, or name-realm |
+| Name | Type     | Description                                      |
+|------|----------|--------------------------------------------------|
+| unit | `string` | unitID, GUID, short unit name, or full unit name |
 
 Returns
 
@@ -208,9 +207,9 @@ Returns whether a unit is currently being resurrected and, if so, information ab
 
 Arguments
 
-| Name | Type     | Description                            |
-|------|----------|----------------------------------------|
-| unit | `string` | unitID, GUID, unit name, or name-realm |
+| Name | Type     | Description                                      |
+|------|----------|--------------------------------------------------|
+| unit | `string` | unitID, GUID, short unit name, or full unit name |
 
 Returns
 
@@ -235,9 +234,9 @@ Returns whether a unit currently has one or more self-resurrection options avail
 
 Arguments
 
-| Name | Type     | Description                            |
-|------|----------|----------------------------------------|
-| unit | `string` | unitID, GUID, unit name, or name-realm |
+| Name | Type     | Description                                      |
+|------|----------|--------------------------------------------------|
+| unit | `string` | unitID, GUID, short unit name, or full unit name |
 
 Returns
 
@@ -260,16 +259,16 @@ Returns whether the library currently tracks an expected or confirmed resurrecti
 
 Arguments
 
-| Name | Type     | Description                            |
-|------|----------|----------------------------------------|
-| unit | `string` | unitID, GUID, unit name, or name-realm |
+| Name | Type     | Description                                      |
+|------|----------|--------------------------------------------------|
+| unit | `string` | unitID, GUID, short unit name, or full unit name |
 
 Returns
 
-| Return        | Type               | Description                                      |
-|---------------|--------------------|--------------------------------------------------|
+| Return        | Type               | Description                                                 |
+|---------------|--------------------|-------------------------------------------------------------|
 | hasResWaiting | `boolean`          | Whether the unit has an expected or confirmed waiting offer |
-| remainingTime | `number` or `nil`  | Remaining waiting time in seconds, or `nil`      |
+| remainingTime | `number` or `nil`  | Remaining waiting time in seconds, or `nil`                 |
 
 Example
 
@@ -681,7 +680,7 @@ Supported values:
 
 - unitID
 - GUID
-- unit name
-- name-realm
+- short unit name
+- full unit name: `Name-Realm` on clients without regional unique names or `Given Surname` where regional unique names are enabled (currently WoW Forever)
 
 Invalid argument types, empty strings, and `"UNKNOWN"` raise Lua errors. Valid but unresolved unit names return the API's normal "not found" result.
