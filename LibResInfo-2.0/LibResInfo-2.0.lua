@@ -1987,10 +1987,11 @@ local function UNIT_SPELLCAST_START(unitID, castGUID, spellID, castBarID)
 	end
 
 	local sentTargetGUID, sentTargetIsExact
+	local sentCastInfo = playerSentCastInfo
 
-	if unitID == "player" and PlayerSentCastMatches(playerSentCastInfo, castGUID, spellID) then
-		sentTargetGUID = playerSentCastInfo.targetGUID
-		sentTargetIsExact = PlayerSentCastMatchesExactly(playerSentCastInfo, castGUID, spellID)
+	if unitID == "player" and sentCastInfo and PlayerSentCastMatches(sentCastInfo, castGUID, spellID) then
+		sentTargetGUID = sentCastInfo.targetGUID
+		sentTargetIsExact = PlayerSentCastMatchesExactly(sentCastInfo, castGUID, spellID)
 	end
 
 	local resType, _, targetGUID, fastestTargetInfo = PopulateResInfoTables(
